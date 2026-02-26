@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NaijaWeather — Nigerian Weather Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <span class="nav-dot"></span>
+      NaijaWeather
+    </div>
+    <div class="nav-tag">🇳🇬 Built by Mirabel Agu</div>
+  </nav>
+
+  <!-- HERO SEARCH -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-label">// REAL-TIME DATA</p>
+      <h1>Nigerian<br/><span>Weather</span><br/>Dashboard</h1>
+      <p class="hero-sub">Live weather for every city in Nigeria — powered by OpenWeatherMap.</p>
+    </div>
+
+    <div class="search-container">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search any Nigerian city..." autocomplete="off"/>
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="quick-cities">
+        <span class="quick-label">Quick pick →</span>
+        <div class="city-pills">
+          <button class="city-btn" data-city="Enugu">Enugu</button>
+          <button class="city-btn" data-city="Lagos">Lagos</button>
+          <button class="city-btn" data-city="Abuja">Abuja</button>
+          <button class="city-btn" data-city="Port Harcourt">Port Harcourt</button>
+          <button class="city-btn" data-city="Kano">Kano</button>
+          <button class="city-btn" data-city="Ibadan">Ibadan</button>
+          <button class="city-btn" data-city="Benin City">Benin City</button>
+          <button class="city-btn" data-city="Warri">Warri</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ERROR -->
+    <div class="error-box" id="errorBox">
+      <span class="error-icon">⚠️</span>
+      <div>
+        <strong>City not found</strong>
+        <p>Try checking the spelling or search a different city.</p>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+      <div class="loading-inner">
+        <div class="spinner"></div>
+        <p>Fetching weather data<span class="dots">...</span></p>
+      </div>
+    </div>
+
+    <!-- WEATHER DISPLAY -->
+    <div class="weather-display" id="weatherDisplay">
+
+      <!-- MAIN CARD -->
+      <div class="main-card" id="mainCard">
+        <div class="main-card-bg" id="mainCardBg"></div>
+
+        <div class="main-card-content">
+          <div class="card-header">
+            <div>
+              <div class="live-badge"><span></span> LIVE</div>
+              <h2 id="cityName">--</h2>
+              <p id="countryLabel">Nigeria 🇳🇬</p>
+              <p id="dateTime" class="date-time">--</p>
+            </div>
+            <div class="big-icon" id="weatherIcon">🌤️</div>
+          </div>
+
+          <div class="temp-row">
+            <span class="big-temp" id="temperature">--°</span>
+            <div class="temp-details">
+              <span id="description">--</span>
+              <span id="feelsLike">Feels like --°C</span>
+              <span id="tempRange">H: --° · L: --°</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">💧</span>
+            <span class="stat-name">Humidity</span>
+          </div>
+          <span class="stat-val" id="humidity">--%</span>
+          <div class="stat-bar"><div class="stat-bar-fill" id="humidityBar"></div></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">💨</span>
+            <span class="stat-name">Wind Speed</span>
+          </div>
+          <span class="stat-val" id="wind">-- km/h</span>
+          <div class="wind-dir" id="windDir">↑ --°</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">👁️</span>
+            <span class="stat-name">Visibility</span>
+          </div>
+          <span class="stat-val" id="visibility">-- km</span>
+          <span class="stat-sub" id="visLabel">--</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">🌡️</span>
+            <span class="stat-name">Pressure</span>
+          </div>
+          <span class="stat-val" id="pressure">-- hPa</span>
+          <span class="stat-sub" id="pressureLabel">--</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">🌅</span>
+            <span class="stat-name">Sunrise</span>
+          </div>
+          <span class="stat-val" id="sunrise">--:--</span>
+          <span class="stat-sub">AM</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">🌇</span>
+            <span class="stat-name">Sunset</span>
+          </div>
+          <span class="stat-val" id="sunset">--:--</span>
+          <span class="stat-sub">PM</span>
+        </div>
+      </div>
+
+      <!-- COMFORT SECTION -->
+      <div class="comfort-card">
+        <h3 class="comfort-title">// Weather Summary</h3>
+        <p class="comfort-text" id="comfortText">--</p>
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-globe">🌍</div>
+      <h3>Search a Nigerian City</h3>
+      <p>Type a city name or tap one of the quick picks above to get started.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Designed & Built by <span>Mirabel Agu</span> · CS Student @ ESUT · Powered by OpenWeatherMap</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
